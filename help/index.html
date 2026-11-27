@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aqua - Help Center</title>
+  <meta name="description" content="Aqua Help Center: setup guides, full command list, moderation, AutoMod, tickets, music and Aqua Plus.">
 
   <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/WhatCPSYT/Aqua/main/logo3circle.png">
   
@@ -388,6 +389,26 @@
       .help-header h1 { font-size: 2.5em; }
       .markdown-list { grid-template-columns: 1fr; }
     }
+
+    .sidebar{overflow-y:auto}
+    .sidebar-link.active{background:var(--aqua-light);color:var(--heading-color)}
+    .cmd-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+    .chip{border:1px solid var(--border-color);background:var(--bg);color:var(--text);padding:6px 14px;border-radius:50px;font:600 .85em 'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:.2s}
+    .chip:hover,.chip.on{background:var(--aqua-light);color:var(--heading-color);border-color:var(--primary)}
+    .cmd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+    .cmd-card{background:var(--bg);border:1px solid var(--border-color);border-radius:14px;padding:12px 14px}
+    .cmd-card .usage{cursor:pointer;color:var(--code-text);font:700 .95em monospace;word-break:break-word}
+    .cmd-card p{margin:4px 0 0;font-size:.9em}
+    .tag{display:inline-block;font-size:.75em;font-weight:700;padding:2px 9px;border-radius:50px;background:var(--info);color:var(--info-text);margin:6px 6px 0 0}
+    .tag.plus{background:var(--warning);color:var(--warning-text)}
+    details.faq{border:1px solid var(--border-color);border-radius:14px;padding:12px 16px;margin-bottom:10px;background:var(--bg)}
+    details.faq summary{cursor:pointer;font-weight:700;color:var(--heading-color)}
+    details.faq p{margin:10px 0 0}
+    .empty{display:none;text-align:center;padding:50px;color:var(--text-muted);font-weight:600}
+    .to-top{position:fixed;right:20px;bottom:20px;width:44px;height:44px;border-radius:50%;border:1px solid var(--border-color);background:var(--card-bg);color:var(--heading-color);cursor:pointer;display:none;box-shadow:0 8px 20px var(--shadow-color)}
+    #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--heading-color);color:var(--bg);padding:8px 18px;border-radius:50px;font-weight:700;opacity:0;pointer-events:none;transition:.25s}
+    #toast.show{opacity:1}
+    :focus-visible{outline:3px solid var(--primary);outline-offset:2px}
   </style>
 </head>
 <body>
@@ -413,6 +434,12 @@
         <a href="#tickets" class="sidebar-link"><i class="fas fa-ticket-alt"></i> Ticket System</a>
         <a href="#music" class="sidebar-link"><i class="fas fa-music"></i> Music Settings</a>
         <a href="#verification" class="sidebar-link"><i class="fas fa-shield-alt"></i> Verification Gate</a>
+        <a href="#commands" class="sidebar-link"><i class="fas fa-terminal"></i> All Commands</a>
+        <a href="#moderation" class="sidebar-link"><i class="fas fa-gavel"></i> Moderation &amp; Logs</a>
+        <a href="#automod" class="sidebar-link"><i class="fas fa-robot"></i> AutoMod</a>
+        <a href="#welcome" class="sidebar-link"><i class="fas fa-hand-sparkles"></i> Welcome &amp; Leave</a>
+        <a href="#plus" class="sidebar-link"><i class="fas fa-gem"></i> Aqua Plus</a>
+        <a href="#faq" class="sidebar-link"><i class="fas fa-circle-question"></i> FAQ</a>
       </div>
     </div>
 
@@ -457,6 +484,10 @@
           <i class="fas fa-user-check"></i>
           <span>Verification Gate</span>
         </a>
+        <a href="#commands" class="popular-card"><i class="fas fa-terminal"></i><span>All Commands</span></a>
+        <a href="#moderation" class="popular-card"><i class="fas fa-gavel"></i><span>Moderation &amp; Logs</span></a>
+        <a href="#plus" class="popular-card"><i class="fas fa-gem"></i><span>Aqua Plus</span></a>
+        <a href="#faq" class="popular-card"><i class="fas fa-circle-question"></i><span>FAQ</span></a>
       </div>
 
       <div id="help-articles">
@@ -612,24 +643,163 @@
           </div>
         </section>
 
+        <section id="commands" class="article-section">
+          <h2><i class="fas fa-terminal" style="color:var(--primary);"></i> All Commands</h2>
+          <p>Click any command to copy it. <span class="tag plus">Plus</span> marks Aqua Plus features, and the grey tag shows the permission you need.</p>
+          <div class="cmd-bar" id="cmdChips"></div>
+          <div class="cmd-grid" id="cmdGrid"></div>
+        </section>
+
+        <section id="moderation" class="article-section">
+          <h2><i class="fas fa-gavel" style="color:var(--primary);"></i> Moderation &amp; Logs</h2>
+          <div class="guide-step">
+            <h3>Log channel</h3>
+            <p>Run <span class="code-block">/setlogs channel: #mod-logs</span> (Administrator). Every moderation action is then posted there as an embed with the user, the moderator, the duration and the reason. Turn it off with <span class="code-block">/disablelogs</span>.</p>
+          </div>
+          <div class="guide-step">
+            <h3>Durations</h3>
+            <p><code>/mute</code>, <code>/vcmute</code> and <code>/vcdeafen</code> accept <code>30m</code>, <code>2h</code>, <code>1d</code>, <code>1w</code>, <code>1h30m</code> or a plain number (minutes). <code>/mute</code> never fails on a bad value: no duration or an unreadable one uses the default (1 hour), and anything above Discord's limit of 4 weeks is trimmed to 4 weeks.</p>
+          </div>
+          <div class="guide-step">
+            <h3>Reasons &amp; warnings</h3>
+            <p>The reason is optional on <code>/ban</code>, <code>/kick</code>, <code>/mute</code> and <code>/warn</code>; when left empty it is saved as <em>No reason provided</em>. Use <code>/warnings</code>, <code>/delwarn</code> and <code>/clearwarns</code> to manage a member's warnings.</p>
+          </div>
+          <div class="alert-box warning">
+            <i class="fas fa-shield-alt"></i>
+            <div>
+              <strong>Built-in safety rules.</strong><br>
+              Aqua refuses to act on the server owner, itself, you, or anyone whose highest role is equal to or above yours. Aqua's own role must also be above the target. <code>/role</code> only manages roles below your highest role, and only admins can hand out roles with Administrator. <code>/nuke</code> and <code>/massban</code> ask for confirmation, and a moderator is limited to 15 actions per minute.
+            </div>
+          </div>
+        </section>
+
+        <section id="automod" class="article-section">
+          <h2><i class="fas fa-robot" style="color:var(--primary);"></i> AutoMod</h2>
+          <div class="alert-box warning"><i class="fas fa-exclamation-triangle"></i><div>You and Aqua both need the <code>Manage Server</code> permission.</div></div>
+          <div class="guide-step">
+            <h3>Rules you can create</h3>
+            <ul>
+              <li><code>/automod keywords words: bad, words</code> blocks listed words (up to 6 keyword rules). Optional <code>timeout</code> and <code>minutes</code> also time the user out.</li>
+              <li><code>/automod spam</code> turns on Discord's anti-spam rule (one per server).</li>
+              <li><code>/automod mentions limit: 5</code> blocks messages with too many mentions (1 to 50).</li>
+              <li><code>/automod links</code> blocks all links; add <code>discord: true</code> to block only Discord invites.</li>
+              <li><code>/automod preset type: Profanity</code> uses Discord's ready-made lists: Profanity, Sexual Content or Slurs (one per server).</li>
+            </ul>
+          </div>
+          <div class="guide-step">
+            <h3>Managing rules</h3>
+            <p><code>/automod list</code> shows every rule with its ID, <code>/automod info id:</code> shows details, <code>/automod remove id:</code> deletes one, and <code>/automod clearall</code> deletes only the rules Aqua created.</p>
+          </div>
+        </section>
+
+        <section id="welcome" class="article-section">
+          <h2><i class="fas fa-hand-sparkles" style="color:var(--primary);"></i> Welcome &amp; Leave Messages</h2>
+          <div class="guide-step">
+            <h3>Set them up</h3>
+            <p><span class="code-block">/welcome-config channel: #welcome description: Welcome {user} to {guild}! We now have {count} members.</span></p>
+            <p><span class="code-block">/leave-config channel: #goodbye description: {user} left {guild}. We now have {count} members.</span></p>
+            <p>Placeholders: <code>{user}</code> (the member), <code>{guild}</code> (server name) and <code>{count}</code> (member count). Leave the description empty to keep the default text.</p>
+          </div>
+          <div class="guide-step">
+            <h3>Test or turn off</h3>
+            <p>Preview with <code>/welcome-test</code> and <code>/leave-test</code>. Disable with <code>/welcome-disable</code> and <code>/leave-disable</code>. All of these need Administrator.</p>
+          </div>
+        </section>
+
+        <section id="plus" class="article-section">
+          <h2><i class="fas fa-gem" style="color:var(--primary);"></i> Aqua Plus</h2>
+          <div class="guide-step">
+            <h3>What you get</h3>
+            <ul>
+              <li>Audio filters: bassboost, pitch, nightcore, vaporwave and 8D, plus <code>/shuffle</code>.</li>
+              <li><code>/clear</code> up to <strong>500</strong> messages (free: 50).</li>
+              <li><code>/nuke</code>, <code>/massban</code> and <code>/massmove</code>.</li>
+            </ul>
+          </div>
+          <div class="markdown-list">
+            <div class="markdown-item"><strong>User Plus</strong><br>$2.50 / month &middot; $17 / year</div>
+            <div class="markdown-item"><strong>Server Plus</strong><br>$5 / month &middot; $45 / year<br>Everyone on that server gets the perks.</div>
+            <div class="markdown-item"><strong>Payment</strong><br>PayPal, Discord Gift (Nitro Basic), or a server boost (1 boost = 2 months of User Plus or 1 month of Server Plus).</div>
+          </div>
+          <div class="alert-box info">
+            <i class="fas fa-info-circle"></i>
+            <div>Check your status with <code>/aquaplus-info</code>. When a plan ends you get a <strong>3-day grace period</strong> before the perks stop. To buy, open a ticket on our <a href="https://discord.gg/H4qCpESV8D" target="_blank">support server</a>.</div>
+          </div>
+        </section>
+
+        <section id="faq" class="article-section">
+          <h2><i class="fas fa-circle-question" style="color:var(--primary);"></i> FAQ &amp; Troubleshooting</h2>
+          <details class="faq"><summary>Slash commands don't appear</summary><p>New commands can take a few minutes to show up. Make sure the bot was invited with the <code>applications.commands</code> scope and that you are allowed to use application commands in that channel.</p></details>
+          <details class="faq"><summary>"My role is too low" or "Missing permissions"</summary><p>Open Server Settings &rarr; Roles and drag the <strong>Aqua</strong> role above the roles it needs to manage, then check that Aqua has the permission named in the message.</p></details>
+          <details class="faq"><summary>Aqua joins voice but I hear nothing, or it can't join</summary><p>Aqua needs <code>View Channel</code>, <code>Connect</code> and <code>Speak</code> in that voice channel. On stage channels, invite it to speak.</p></details>
+          <details class="faq"><summary>A song won't load</summary><p>Try different keywords, another link, or a direct audio link. <code>/radio</code> is a good way to check that music works in your server. Streaming sites sometimes change how they work and tracks fail until that is fixed.</p></details>
+          <details class="faq"><summary>Why didn't a moderation action show in my log channel?</summary><p>Set one with <code>/setlogs</code> and make sure Aqua can view and send messages in it.</p></details>
+          <details class="faq"><summary>Does Aqua send DMs?</summary><p>Only for moderation actions (ban, kick, mute, warn) and ticket transcripts you ask for. It never sends unsolicited DMs.</p></details>
+          <details class="faq"><summary>How do I get help?</summary><p>Join the <a href="https://discord.gg/H4qCpESV8D" target="_blank">support server</a> and open a ticket.</p></details>
+        </section>
+
+        <div class="empty" id="noRes"><i class="fas fa-magnifying-glass"></i> Nothing found. Try another word, or ask in the support server.</div>
+
       </div>
     </div>
   </main>
+  <button class="to-top" id="toTop" aria-label="Back to top" onclick="scrollTo({top:0})"><i class="fas fa-arrow-up"></i></button>
+  <div id="toast">Copied!</div>
 
   <script>
-    function searchHelp() {
-      let input = document.getElementById('helpSearch').value.toLowerCase();
-      let sections = document.getElementsByClassName('article-section');
-      
-      for (let i = 0; i < sections.length; i++) {
-        let text = sections[i].innerText.toLowerCase();
-        if (text.includes(input)) {
-          sections[i].style.display = "block";
-        } else {
-          sections[i].style.display = "none";
-        }
-      }
+    const CATS={m:'Music',mod:'Moderation',v:'Voice',a:'AutoMod',u:'Utility',l:'Lookup',g:'Games',s:'Systems'};
+    const D={
+      m:['join||Join your voice channel','play|query|Play a song from a link or keywords','radio|station|Play a global radio station by name','skip||Skip the current song (votes if others are listening)','pause||Pause the music','resume||Resume the music','disconnect||Clear the queue and leave voice','shuffle||Shuffle the queue||1','filter|type [value]|Bassboost, pitch, nightcore, vaporwave, 8D or off||1'],
+      mod:['ban|user [reason]|Ban a user|Ban Members','unban|id [reason]|Unban a user by ID|Ban Members','kick|user [reason]|Kick a user|Kick Members','mute|user [duration] [reason]|Timeout a user, e.g. 30m, 2h, 1d, 1w|Moderate Members','unmute|user|Remove a timeout|Moderate Members','warn|user [reason]|Warn a user|Moderate Members','warnings|user|View a user\'s warnings|Moderate Members','delwarn|user number|Delete one warning|Moderate Members','clearwarns|user|Clear all warnings|Moderate Members','massban|users [reason]|Ban up to 100 IDs at once|Ban Members|1','lock||Lock this channel for @everyone|Manage Roles','unlock||Unlock this channel|Manage Roles','slowmode|seconds|Set the channel slowmode (0 = off)|Manage Channels','role add|user role|Give a role|Manage Roles','role remove|user role|Remove a role|Manage Roles','clear|amount|Delete messages (50, or 500 with Plus)|Manage Messages','nuke||Wipe the channel by recreating it|Manage Channels|1','setlogs|channel|Set the moderation log channel|Administrator','disablelogs||Turn off moderation logs|Administrator'],
+      v:['vckick|user|Disconnect a user from voice|Move Members','vcmute|user [time] [reason]|Server mute, optionally timed|Mute Members','vcunmute|user|Server unmute|Mute Members','vcdeafen|user [time] [reason]|Server deafen, optionally timed|Deafen Members','vcundeafen|user|Server undeafen|Deafen Members','move|user channel|Move a member to another voice channel|Move Members','massmove|from to|Move everyone from one channel to another|Move Members|1'],
+      a:['automod keywords|words|Block listed words|Manage Server','automod spam||Turn on anti-spam|Manage Server','automod mentions|limit|Limit mentions per message|Manage Server','automod links|[discord] [all]|Block links or invites|Manage Server','automod preset|type|Profanity, sexual or slurs filter|Manage Server','automod list||List all rules|Manage Server','automod info|id|Show one rule|Manage Server','automod remove|id|Delete one rule|Manage Server','automod clearall||Delete all rules made by Aqua|Manage Server'],
+      u:['help||Open this guide in Discord','invite||Invite Aqua to your server','botstats||Servers, users and uptime','uptime||How long Aqua has been online','ping||Latency check','userinfo|[user]|Profile, badges and creation date','serverinfo||Server details','randomcolor||Random HEX color','discordavatar|user|Show someone\'s avatar','discordbanner|user|Show someone\'s banner','calc|expression|Math with + - * / ^ and sqrt()','translate|text language|Translate text','base64|encode/decode text|Base64 converter','morse|text|Text to Morse and back','qrcode|text|Make a QR code','weather|city|Current weather and forecast','time|location|Local time in any place','aquaplus-info||Your Aqua Plus status|'],
+      l:['reddituser|user|Reddit profile','githubuser|user|GitHub profile','steamuser|vanity|Steam profile','minecraftuser|user|Minecraft profile','osuuser|user|osu! profile','chessuser|username|Chess.com profile'],
+      g:['snake||Play Snake','tictactoe|opponent|Challenge someone','minesweeper||Play Minesweeper','activity|type|Start YouTube Together, Poker Night or Chess'],
+      s:['ticket-config|[title] [description] [button] [logs] [voice] [role]|Set up tickets|Administrator','ticket-setup||Post the ticket panel|Administrator','verification-config|[title] [description] [button] [role]|Set up verification|Administrator','verification-setup||Post the verification panel|Administrator','welcome-config|channel [description]|Set the welcome message|Administrator','welcome-test||Preview the welcome message|Administrator','welcome-disable||Turn off welcome|Administrator','leave-config|channel [description]|Set the goodbye message|Administrator','leave-test||Preview the goodbye message|Administrator','leave-disable||Turn off goodbye|Administrator']
+    };
+    let cat='all';
+    const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+    function buildCommands(){
+      document.getElementById('cmdChips').innerHTML=['all',...Object.keys(CATS)].map(k=>`<button class="chip${k===cat?' on':''}" data-k="${k}">${k==='all'?'All':CATS[k]}</button>`).join('');
+      document.getElementById('cmdGrid').innerHTML=Object.entries(D).flatMap(([k,list])=>list.map(r=>{
+        const [n,u,d,p,plus]=r.split('|');
+        return `<div class="cmd-card" data-c="${k}" data-s="${esc((n+' '+u+' '+d+' '+(p||'')+(plus?' plus':'')).toLowerCase())}"><span class="usage">/${n}${u?' '+esc(u):''}</span><p>${esc(d)}</p>${p?`<span class="tag">${p}</span>`:''}${plus?'<span class="tag plus">Plus</span>':''}</div>`;
+      })).join('');
     }
+    function searchHelp() {
+      const q = document.getElementById('helpSearch').value.toLowerCase().trim();
+      document.querySelectorAll('.cmd-card').forEach(c => { c.style.display = ((!q || c.dataset.s.includes(q)) && (cat==='all' || c.dataset.c===cat)) ? '' : 'none'; });
+      let any = false;
+      document.querySelectorAll('.article-section').forEach(s => {
+        const ok = !q || s.innerText.toLowerCase().includes(q);
+        s.style.display = ok ? 'block' : 'none';
+        any = any || ok;
+      });
+      document.getElementById('noRes').style.display = any ? 'none' : 'block';
+    }
+    buildCommands(); searchHelp();
+    document.getElementById('cmdChips').addEventListener('click', e => {
+      const b = e.target.closest('.chip'); if (!b) return;
+      cat = b.dataset.k;
+      document.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b));
+      searchHelp();
+    });
+    const toast = document.getElementById('toast');
+    document.addEventListener('click', e => {
+      const t = e.target.closest('.code-block, .usage'); if (!t) return;
+      navigator.clipboard && navigator.clipboard.writeText(t.innerText.trim()).then(() => { toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 1200); });
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); document.getElementById('helpSearch').focus(); }
+    });
+    const toTop = document.getElementById('toTop');
+    addEventListener('scroll', () => { toTop.style.display = scrollY > 600 ? 'block' : 'none'; });
+    const links = [...document.querySelectorAll('.sidebar-link[href^="#"]')];
+    const spy = new IntersectionObserver(es => es.forEach(en => {
+      if (en.isIntersecting) links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + en.target.id));
+    }), { rootMargin: '-30% 0px -60% 0px' });
+    document.querySelectorAll('.article-section').forEach(sec => spy.observe(sec));
 
     const systemThemeMedia = window.matchMedia('(prefers-color-scheme: dark)');
 
