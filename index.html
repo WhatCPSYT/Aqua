@@ -6,6 +6,7 @@
   <meta property="og:url" content="https://getaqua.xyz/" />
   <meta property="og:image" content="https://raw.githubusercontent.com/WhatCPSYT/Aqua/main/banner3.jpg" />
   <meta property="og:type" content="website" />
+  <meta name="description" content="Aqua is a Discord bot for moderation, music, tickets, verification, AutoMod and everyday server tools." />
   <meta name="theme-color" content="#B9E9FF" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta charset="UTF-8" />
@@ -690,27 +691,40 @@
     <div class="features-grid">
       <div class="feature-card" data-aos="fade-up">
         <h3><i class="fas fa-shield-halved"></i> Moderation</h3>
-        <p>Warn, mute, kick, ban — the basics, done properly, using Discord's built-in timeout system.</p>
+        <p>Warn, mute, kick and ban with timeouts like <code>30m</code>, <code>2h</code> or <code>1w</code>. Role-hierarchy checks, confirmations for risky actions, and every action logged as a clean embed.</p>
       </div>
       <div class="feature-card" data-aos="fade-up">
         <h3><i class="fas fa-music"></i> Music</h3>
-        <p>Solid audio quality with a few filters (Bass Boost, 8D) and the playback controls you'd expect.</p>
+        <p>Play songs from links or search, tune into radio stations with <code>/radio</code>, and use the playback controls you'd expect. Filters (Bass Boost, 8D, Nightcore) come with Aqua Plus.</p>
       </div>
       <div class="feature-card" data-aos="fade-up">
         <h3><i class="fas fa-ticket"></i> Ticket System</h3>
-        <p>Support tickets with custom panels, buttons, and a transcript sent to the user's DMs when it closes.</p>
+        <p>Support tickets with custom panels, an optional voice channel, and a transcript sent to your log channel and the user's DMs when it closes.</p>
       </div>
       <div class="feature-card" data-aos="fade-up">
         <h3><i class="fas fa-robot"></i> AutoMod</h3>
-        <p>Runs in the background catching spam, banned words, mention floods, and unwanted links.</p>
+        <p>Built on Discord's own AutoMod: block words, spam, mention floods, links and preset filters, all managed with <code>/automod</code>.</p>
       </div>
       <div class="feature-card" data-aos="fade-up">
         <h3><i class="fas fa-user-check"></i> Verification</h3>
-        <p>A button-based verification gate that keeps most raid bots from ever getting past your front door.</p>
+        <p>A button-based gate with a quick math question that keeps most raid bots from ever getting past your front door.</p>
       </div>
       <div class="feature-card" data-aos="fade-up">
         <h3><i class="fas fa-screwdriver-wrench"></i> Utility Tools</h3>
-        <p>QR codes, quick translations, a calculator, and stats on how your server's actually being used.</p>
+        <p>QR codes, translations, a calculator, weather, time zones, and profile lookups for Reddit, GitHub, Steam and more.</p>
+      </div>
+
+      <div class="feature-card" data-aos="fade-up">
+        <h3><i class="fas fa-hand-sparkles"></i> Welcome &amp; Goodbye</h3>
+        <p>Greet new members and say goodbye with your own text, using <code>{user}</code>, <code>{guild}</code> and <code>{count}</code>.</p>
+      </div>
+      <div class="feature-card" data-aos="fade-up">
+        <h3><i class="fas fa-microphone-lines"></i> Voice Control</h3>
+        <p>Mute, deafen, kick or move people in voice, optionally for a set time that ends on its own.</p>
+      </div>
+      <div class="feature-card" data-aos="fade-up">
+        <h3><i class="fas fa-gamepad"></i> Games &amp; Activities</h3>
+        <p>Snake, Tic Tac Toe, Minesweeper and Discord Activities like YouTube Together, right in chat.</p>
       </div>
     </div>
 
@@ -723,6 +737,7 @@
         <button class="tab-btn" onclick="switchTab('mod')"><i class="fas fa-shield-halved"></i> Moderation</button>
         <button class="tab-btn" onclick="switchTab('ticket')"><i class="fas fa-ticket"></i> Support Tickets</button>
         <button class="tab-btn" onclick="switchTab('automod')"><i class="fas fa-robot"></i> AutoMod</button>
+        <button class="tab-btn" onclick="switchTab('verify')"><i class="fas fa-user-check"></i> Verification</button>
       </div>
 
       <div class="discord-chat-container">
@@ -764,28 +779,28 @@
       <details class="faq-item">
         <summary>What is Aqua?</summary>
         <div class="faq-content">
-          Aqua is a Discord bot that covers most of what a server needs: moderation, music, tickets, verification, and AutoMod, all in one place instead of juggling five different bots.
+          Aqua is a Discord bot that covers most of what a server needs: moderation, music, tickets, verification, AutoMod, welcome messages and more, all in one place instead of juggling five different bots. New to it? Type <code>/help</code> in Discord or open the <a href="help.html">Help Center</a>.
         </div>
       </details>
 
       <details class="faq-item">
         <summary>Is Aqua free to use?</summary>
         <div class="faq-content">
-          Yes. Verification, tickets, basic AutoMod, and music are all free. Aqua Plus just adds a few extra tools for bigger servers, like mass actions and extended purge.
+          Yes. Moderation, verification, tickets, AutoMod, music and the everyday tools are all free. <a href="pricing.html">Aqua Plus</a> adds audio filters, <code>/shuffle</code>, a bigger <code>/clear</code> (500 messages instead of 50) and mass tools like <code>/nuke</code>, <code>/massban</code> and <code>/massmove</code>.
         </div>
       </details>
 
       <details class="faq-item">
         <summary>Is Aqua safe and secure?</summary>
         <div class="faq-content">
-          Yes. Databases are encrypted and we don't share your data with third parties. Messages are checked in memory for AutoMod and then discarded within seconds — nothing gets stored.
+          Aqua only keeps what its features need: server settings, warnings and Aqua Plus status. It never stores message content and doesn't share your data with third parties. Moderation commands also check role hierarchy and permissions, so nobody can use Aqua to act above their own rank. See the <a href="/privacy/">Privacy Policy</a> for details.
         </div>
       </details>
 
       <details class="faq-item">
         <summary>Why does the bot occasionally go offline?</summary>
         <div class="faq-content">
-          Aqua runs on a mini PC I host myself, not a big server farm, so once in a while a power blip, an ISP hiccup, or a quick 3-second restart will bump the bot offline briefly.
+          Aqua runs on a mini PC I host myself, not a big server farm, so a power blip or an ISP hiccup can bump the bot offline briefly. Aqua is built to recover on its own: it restarts after a crash and reconnects to Discord and the music server automatically.
         </div>
       </details>
     </div>
@@ -796,11 +811,11 @@
       <h2>Trusted by Thousands</h2>
       <div class="stats-container">
         <div class="stat-item">
-          <span class="stat-number">117</span>
+          <span class="stat-number">128</span>
           <div style="font-weight: 700; color: var(--primary)">Servers</div>
         </div>
         <div class="stat-item">
-          <span class="stat-number">10,908</span>
+          <span class="stat-number">11,426</span>
           <div style="font-weight: 700; color: var(--primary)">Users</div>
         </div>
       </div>
@@ -830,6 +845,7 @@
         <h4>Resources</h4>
         <ul>
           <li><a href="help.html">Help Center</a></li>
+          <li><a href="help.html#commands">All Commands</a></li>
           <li><a href="#features">Features</a></li>
           <li><a href="pricing.html">Aqua Plus</a></li>
           <li><a href="#stats">Statistics</a></li>
@@ -904,17 +920,18 @@
         `
       },
       mod: {
-        cmd: "/mute user: @Alex duration: 1440 reason: Spamming in general chat",
+        cmd: "/mute user: @Alex duration: 1d reason: Spamming in general chat",
         embed: `
-          <div style="font-size: 0.95em; color: #dbdee1; line-height: 1.6;">
-            🔇 <b>User Muted:</b> <span style="background: rgba(88, 101, 242, 0.3); color: #c9cdfb; padding: 2px 6px; border-radius: 4px;">@Alex</span> was muted by <span style="background: rgba(88, 101, 242, 0.3); color: #c9cdfb; padding: 2px 6px; border-radius: 4px;">@Moderator</span><br>
-            ⏳ Duration: 1440 minutes<br>
-            📝 Reason: Spamming in general chat
+          <div class="discord-embed" style="margin-top: 0; border-left-color: #f39c12;">
+            <div class="discord-embed-title" style="color: #f5b041;">🔇 User Muted</div>
+            <div style="display:flex;gap:28px;flex-wrap:wrap;margin-top:8px"><div class="discord-embed-field"><div class="discord-embed-field-title">👤 User</div>@Alex</div><div class="discord-embed-field"><div class="discord-embed-field-title">🛡️ Moderator</div>@Moderator</div><div class="discord-embed-field"><div class="discord-embed-field-title">⏳ Duration</div>1d</div></div>
+            <div class="discord-embed-field" style="margin-top: 8px;"><div class="discord-embed-field-title">📝 Reason</div>Spamming in general chat</div>
+            <div style="font-size: 0.8em; color: #949ba4; margin-top: 10px;">Aqua | Moderation Logs</div>
           </div>
         `
       },
       ticket: {
-        cmd: "/ticket panel setup title: Support Hub",
+        cmd: "/ticket-setup",
         embed: `
           <div class="discord-embed" style="margin-top: 0;">
             <div class="discord-embed-title" style="color: #60a5fa;"><i class="fas fa-headset"></i> Community Support Center</div>
@@ -922,7 +939,7 @@
               Need help or have a question? Click the button below to open a private ticket with our staff team!
             </div>
             <div class="discord-btn-row">
-              <div class="discord-interactive-btn success"><i class="fas fa-envelope-open-text"></i> Create Ticket</div>
+              <div class="discord-interactive-btn primary">🎫 Create Ticket</div>
             </div>
           </div>
         `
@@ -936,6 +953,19 @@
           </div>
         `
       }
+    };
+
+    showcaseData.verify = {
+      cmd: "/verification-setup",
+      embed: `
+        <div class="discord-embed" style="margin-top: 0;">
+          <div class="discord-embed-title" style="color: #60a5fa;">🌸 Aqua Verification</div>
+          <div class="discord-embed-desc">To gain full access to all channels, click the button below and solve a quick math question.</div>
+          <div class="discord-btn-row">
+            <div class="discord-interactive-btn success">🛡️ Start Verification</div>
+          </div>
+        </div>
+      `
     };
 
     function switchTab(tabKey) {
